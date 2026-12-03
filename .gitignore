@@ -4,3 +4,5 @@ __pycache__/
 output/.work/
 output/frames/
 output/*.wav
+output/*.mp4
+output/*.png

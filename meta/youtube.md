@@ -1,7 +1,7 @@
 # YouTube Upload Kit — JavaScript-28
 
 Video: `output/javascript28-pasta-termal-720x1280.mp4` · 720×1280 (9:16) · 02:30 · VO pria Indonesia
-Thumbnail: `output/thumbnail-1280x720.png` · Watermark `JavaScript-28` di pojok kiri atas sepanjang video
+Watermark `JavaScript-28` di pojok kiri atas sepanjang video
 
 ## JUDUL
 ```
@@ -62,4 +62,3 @@ pasta termal, thermal paste, tanpa pasta termal, pasta termal cpu, cpu overheat,
 - Kategori: Science & Technology · Bahasa: Indonesia · Bukan untuk anak-anak
 - Format: MP4 H.264 High + AAC 48 kHz stereo, 720×1280, 30 fps, faststart
 - Narasi: VO pria bahasa Indonesia; caption karaoke mengikuti kata yang sedang diucapkan (sinkron dengan VO)
-- Thumbnail: `output/thumbnail-1280x720.png`
