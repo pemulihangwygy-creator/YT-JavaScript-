@@ -269,6 +269,7 @@ def main():
         print("preview frames ->", args.preview_dir)
         return
 
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="js28-")
     jobs = [(i, os.path.join(tmp, f"f{i:05d}.png")) for i in range(n_frames)]
     print(f"[render] {n_frames} frames, {TOTAL:.2f}s -> {tmp}", flush=True)
