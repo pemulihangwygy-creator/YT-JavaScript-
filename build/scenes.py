@@ -92,6 +92,8 @@ def label_chip(img, d, xy, text, rgb, t=0.0, a=1.0, size=18, anchor="lt", fill=(
         x -= w / 2
     elif anchor == "rt":
         x -= w
+    elif anchor == "mm":
+        x, y = x - w / 2, y - h / 2
     if a <= 0:
         return
     d.rounded_rectangle([x, y, x + w, y + h], radius=h / 2 - 2, fill=c(fill, int(215 * a)),
@@ -161,43 +163,49 @@ def scene_hook(ctx):
     header(img, d, ctx, "episode 01  ·  thermal", "TANPA\nPASTA\nTERMAL?", size=94)
 
     # ---- stage
-    st = ctx["stage"]
-    cam = 1.0 + 0.035 * ease_out_cubic(t / 10)
-    if cam != 1.0:
-        pass  # push handled by stage scaling below
-    cpu = cpu_layer(size=int(292 * cam), temp=lerp(0.12, 0.95, ease_in_out((t - s[2][0]) / 3.2)))
-    paste_c(img, cpu, (CX, 806))
+    heat = clamp((t - s[2][0]) / 2.2) if len(s) > 2 else 0
+    cpu = cpu_layer(size=214, temp=lerp(0.12, 0.95, ease_in_out((t - s[2][0]) / 3.2)))
+    paste_c(img, cpu, (CX, 786))
+    d = canvas(img)
 
-    # cooler drops on sentence 1
     drop = spring((t - s[1][0]) / 1.15, 3.0, 5.2) if len(s) > 1 else 1
     hover = 1 - clamp(drop)
-    cool_y = lerp(556, 646, clamp(drop)) + math.sin(t * 2.4) * 9 * hover
+    cool_y = lerp(470, 596, clamp(drop)) + math.sin(t * 2.4) * 9 * hover
     tilt = math.sin(t * 1.6) * 2.6 * hover
-    cool = cooler_layer(width=int(330 * cam), height=int(286 * cam),
-                        fan_angle=(t * (150 + 1100 * heat)) % 360, hot=lerp(0.1, 0.85, heat),
-                        rpm=("MAX" if heat > 0.45 else None), fan_pct=0.35 + 0.65 * heat)
+    cool = cooler_layer(width=280, height=240, fan_angle=(t * (150 + 1100 * heat)) % 360,
+                        hot=lerp(0.1, 0.85, heat), rpm=("MAX" if heat > 0.45 else None),
+                        fan_pct=0.35 + 0.65 * heat)
     paste_c(img, cool, (CX, cool_y), a=1.0, rot=tilt)
     d = canvas(img)
 
-    # heat plume creeping out of the seam
     if heat > 0.05:
-        pl = heat_plume(300, 210, t, temp=0.75, count=14, seed=3)
-        paste(img, pl, (CX - 150, cool_y + 92), a=0.85 * heat)
+        paste(img, heat_plume(244, 168, t, temp=0.75, count=13, seed=3), (CX - 122, cool_y + 78), a=0.85 * heat)
+        img.alpha_composite(heat_arrows(CX - 214, 742, 108, 128, t, count=3, rgb=HOT, alpha=186 * heat))
+        img.alpha_composite(heat_arrows(CX + 106, 742, 108, 128, t, count=3, rgb=HOT, alpha=186 * heat))
         d = canvas(img)
-        img.alpha_composite(heat_arrows(CX - 250, 676, 140, 150, t, count=3, rgb=HOT, alpha=190 * heat))
-        img.alpha_composite(heat_arrows(CX + 110, 676, 140, 150, t, count=3, rgb=HOT, alpha=190 * heat))
 
-    # critical badge
+    # critical badge, right of the die, clear of the trip band
     ba = ease_out_back((t - s[2][0] - 0.9) / 0.5) if len(s) > 2 else 0
     if ba > 0:
-        shake = math.sin(t * 30) * 2.5 * ba
-        w, h = 236, 92
-        x0, y0 = CX - w / 2 + shake, 1010 - h
-        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=18, fill=c((176, 26, 22), int(240 * ba)),
-                            outline=c((255, 196, 150), int(210 * ba)), width=2)
-        d.text((x0 + 20, y0 + 10), "102°C", font=font("bebas", 56), fill=c((255, 244, 232), int(255 * ba)))
-        d.text((x0 + 22, y0 + 66), "THERMAL TRIP", font=font("bold", 15), fill=c((255, 202, 178), int(240 * ba)))
-        d.text((x0 + w - 20, y0 + 20), "!", font=font("bebas", 46), fill=c((255, 230, 210), int(220 * ba)), anchor="ra")
+        shake = math.sin(t * 30) * 2.0 * ba
+        w, h = 186, 74
+        x0, y0 = W - 26 - w + shake, 754
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=15, fill=c((176, 26, 22), int(244 * ba)),
+                            outline=c((255, 196, 150), int(212 * ba)), width=2)
+        d.text((x0 + 15, y0 + 5), "102°C", font=font("bebas", 46), fill=c((255, 244, 232), int(255 * ba)))
+        d.text((x0 + 17, y0 + 51), "THERMAL TRIP", font=font("bold", 12), fill=c((255, 202, 178), int(240 * ba)))
+
+    # bottom safety band
+    tb = ease_out_cubic((t - (s[2][0] + 1.3 if len(s) > 2 else 9)) / 0.6)
+    if tb > 0:
+        w, h = W - 2 * SAFE_L, 60
+        x0, y0 = SAFE_L, 916
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=13, fill=c((40, 14, 12), int(246 * tb)),
+                            outline=c(HOT, int(182 * tb)), width=2)
+        d.text((x0 + 16, y0 + 8), "SISTEM MEMATIKAN DAYA", font=font("bold", 14), fill=c((255, 200, 180), int(250 * tb)))
+        d.text((x0 + 16, y0 + 31), "untuk melindungi chip", font=font("reg", 13), fill=c(INK_3, int(238 * tb)))
+        pp = pulse(t, 0.9)
+        d.ellipse([x0 + w - 42, y0 + 20, x0 + w - 20, y0 + 42], fill=c(HOT, int((90 + 130 * pp) * tb)))
     return img
 
 
@@ -270,10 +278,10 @@ def scene_micro(ctx):
 
     header(img, d, ctx, "skala mikro", "CELAH UDARA", sub=None, size=76)
 
-    px0, py0, px1, py1 = SAFE_L - 4, 300, W - SAFE_L + 4, 592
+    px0, py0, px1, py1 = SAFE_L - 4, 284, W - SAFE_L + 4, 536
     a_in = ease_out_cubic((t - s[0][0] + 0.2) / 0.6)
-    band = 58
-    mid = py0 + 198
+    band = 52
+    mid = py0 + 178
     top_face = mid - band / 2
     bot_face = mid + band / 2
     rng = np.random.default_rng(5)
@@ -371,7 +379,23 @@ def scene_micro(ctx):
     # ---- stat cards: 1% contact, 99% air
     c1 = ease_out_cubic((t - s[2][0]) / 0.8) if len(s) > 2 else 0
     c2 = ease_out_cubic((t - s[3][0]) / 0.8) if len(s) > 3 else 0
-    y_stat, cw, chh = 612, (W - 2 * SAFE_L - 14) / 2, 128
+    y_stat, cw, chh = 664, (W - 2 * SAFE_L - 14) / 2, 106
+    gh = ease_out_cubic((t - s[0][0] - 0.5) / 0.7)
+    if gh > 0:
+        for i, fill_a in ((0, c1), (1, c2)):
+            fade = gh * (1 - clamp(fill_a))
+            if fade <= 0.02:
+                continue
+            gx = SAFE_L + i * (cw + 14)
+            d.rounded_rectangle([gx, y_stat, gx + cw, y_stat + chh], radius=18,
+                                outline=c((120, 130, 152), int(64 * fade)), width=2)
+            d.text((gx + 16, y_stat + 8), "—", font=font("bebas", 40), fill=c(INK_3, int(70 * fade)))
+        da0 = ease_out_cubic((t - s[4][0]) / 0.7) if len(s) > 4 else 0
+        fade = gh * (1 - clamp(da0))
+        if fade > 0.02:
+            d.rounded_rectangle([SAFE_L, 786, W - SAFE_L, 914], radius=18,
+                                outline=c((120, 130, 152), int(64 * fade)), width=2)
+            d.text((SAFE_L + 18, 800), "DAYA HANTAR PANAS", font=font("bold", 10), fill=c(INK_3, int(90 * fade)))
     for i, (val, unit, note, rgb, a) in enumerate([("1", "%", "kontak logam", YELLOW, c1),
                                                    ("99", "%", "celah udara", HOT, c2)]):
         if a <= 0:
@@ -381,36 +405,64 @@ def scene_micro(ctx):
                           border=rgb, border_a=int(130 * a), glow_rgb=rgb, glow_a=int(70 * a))
         img.alpha_composite(card, (int(x - pad), int(y_stat - pad)))
         d = canvas(img)
-        d.text((x + 18, y_stat + 8), val, font=font("bebas", 62), fill=c(rgb, int(255 * a)))
-        vw = text_w(val, font("bebas", 62))
-        d.text((x + 22 + vw, y_stat + 26), unit, font=font("bebas", 28), fill=c(rgb, int(230 * a)))
-        d.text((x + 18, y_stat + 74), note, font=font("semi", 15), fill=c(INK_2, int(240 * a)))
+        d.text((x + 16, y_stat + 2), val, font=font("bebas", 48), fill=c(rgb, int(255 * a)))
+        vw = text_w(val, font("bebas", 48))
+        d.text((x + 18 + vw, y_stat + 14), unit, font=font("bebas", 23), fill=c(rgb, int(230 * a)))
+        d.text((x + 16, y_stat + 56), note, font=font("semi", 13), fill=c(INK_2, int(240 * a)))
         # fill bar
         frac = 0.02 if i == 0 else 0.98
-        d.rounded_rectangle([x + 18, y_stat + 100, x + cw - 20, y_stat + 114], radius=7,
+        d.rounded_rectangle([x + 16, y_stat + 80, x + cw - 18, y_stat + 92], radius=6,
                             fill=c((44, 48, 60), int(230 * a)))
-        d.rounded_rectangle([x + 18, y_stat + 100, x + 18 + max(6, (cw - 38) * frac * a), y_stat + 114],
-                            radius=7, fill=c(rgb, int(240 * a)))
+        d.rounded_rectangle([x + 16, y_stat + 80, x + 16 + max(6, (cw - 34) * frac * a), y_stat + 92],
+                            radius=6, fill=c(rgb, int(240 * a)))
+
+    # ---- how heat actually travels (fills the mid stage, sentence 0-1)
+    fa = ease_out_cubic((t - s[0][0] - 0.35) / 0.6)
+    if fa > 0:
+        yb = 546
+        d.text((SAFE_L + 2, yb - 8), "JALUR PANAS", font=font("bold", 11), fill=c(INK_3, int(220 * fa)))
+        cpu_c = (SAFE_L + 54, yb + 58)
+        hs_c = (W - SAFE_L - 54, yb + 58)
+        for cx0, cy0, label, rgb, icon in ((cpu_c[0], cpu_c[1], "CPU", YELLOW, icon_temp),
+                                           (hs_c[0], hs_c[1], "COOLER", CYAN, icon_fan)):
+            d.ellipse([cx0 - 32, cy0 - 32, cx0 + 32, cy0 + 32], fill=c(rgb, int(26 * fa)),
+                      outline=c(rgb, int(150 * fa)), width=2)
+            if label == "COOLER":
+                icon_fan(d, cx0, cy0, 22, rgb, fa, ang=t * 90)
+            else:
+                icon_temp(d, cx0, cy0, 22, rgb, fa)
+            lay = text_layer(label, "bold", 12, rgb, alpha=int(240 * fa))
+            img.alpha_composite(lay, (int(cx0 - lay.width / 2), int(cy0 + 36)))
+            d = canvas(img)
+        # blocked vs open path
+        good = clamp((t - s[4][0] - 0.4) / 0.8) if len(s) > 4 else 0
+        pts = [(cpu_c[0] + 40, cpu_c[1]), (CX, cpu_c[1] - 34), (hs_c[0] - 40, hs_c[1])]
+        arrow_flow(d, pts[0], pts[1], t, HOT if good < 0.5 else GOOD, width=3, alpha=int(210 * fa))
+        arrow_flow(d, pts[1], pts[2], t, HOT if good < 0.5 else GOOD, width=3, alpha=int(210 * fa))
+        mid_lbl = "tertahan" if good < 0.5 else "mengalir"
+        lay = text_layer(mid_lbl, "semi", 14, HOT if good < 0.5 else GOOD, alpha=int(240 * fa))
+        img.alpha_composite(lay, (int(CX - lay.width / 2), int(cpu_c[1] - 56)))
+        d = canvas(img)
 
     # ---- air conductivity card
     ca = ease_out_cubic((t - s[4][0]) / 0.7) if len(s) > 4 else 0
     if ca > 0:
-        y0 = 762
-        card, pad = glass((W - 2 * SAFE_L, 172), radius=20, fill=(14, 17, 25), alpha=int(242 * ca),
+        y0 = 786
+        card, pad = glass((W - 2 * SAFE_L, 128), radius=18, fill=(14, 17, 25), alpha=int(242 * ca),
                           border=HOT, border_a=int(110 * ca))
         img.alpha_composite(card, (int(SAFE_L - pad), int(y0 - pad)))
         d = canvas(img)
-        d.text((SAFE_L + 20, y0 + 12), "DAYA HANTAR PANAS", font=font("bold", 12), fill=c(INK_3, int(220 * ca)))
-        d.text((SAFE_L + 20, y0 + 30), "0,026", font=font("bebas", 46), fill=c(HOT, int(255 * ca)))
-        d.text((SAFE_L + 116, y0 + 52), "W/m·K", font=font("semi", 15), fill=c(INK_2, int(230 * ca)))
+        d.text((SAFE_L + 18, y0 + 6), "DAYA HANTAR PANAS", font=font("bold", 10), fill=c(INK_3, int(220 * ca)))
+        d.text((SAFE_L + 18, y0 + 20), "0,026", font=font("bebas", 36), fill=c(HOT, int(255 * ca)))
+        d.text((SAFE_L + 94, y0 + 34), "W/m·K", font=font("semi", 13), fill=c(INK_2, int(230 * ca)))
         bars = [("tembaga", 400, CYAN, 0.0, "~400"), ("pasta", 8, MINT, 0.1, "~8"), ("udara", 0.026, HOT, 0.2, "0,026")]
-        bx = SAFE_L + 214
-        bmax = W - SAFE_L - 22 - bx
+        bx = SAFE_L + 196
+        bmax = W - SAFE_L - 20 - bx
         for i, (name, val, rgb, delay, lab) in enumerate(bars):
             aa = ease_out_cubic((t - s[4][0] - delay - 0.2) / 0.7)
             if aa <= 0:
                 continue
-            by = y0 + 30 + i * 42
+            by = y0 + 18 + i * 33
             d.text((bx, by - 15), name, font=font("med", 12), fill=c(INK_3, int(220 * aa)))
             frac = {400: 1.0, 8: 0.40, 0.026: 0.05}[val]
             d.rounded_rectangle([bx, by, bx + bmax, by + 11], radius=5, fill=c((255, 255, 255), int(14 * aa)))
@@ -419,10 +471,10 @@ def scene_micro(ctx):
     if len(s) > 5:
         da2 = ease_out_cubic((t - s[5][0]) / 0.6)
         if da2 > 0:
-            yy = 960
-            d.rounded_rectangle([SAFE_L, yy, W - SAFE_L, yy + 56], radius=14, fill=c((34, 16, 13), int(240 * da2)),
+            yy = 946
+            d.rounded_rectangle([SAFE_L, yy, W - SAFE_L, yy + 52], radius=13, fill=c((34, 16, 13), int(242 * da2)),
                                 outline=c(HOT, int(180 * da2)), width=2)
-            d.text((SAFE_L + 18, yy + 14), "15.000× lebih rendah dari tembaga", font=font("semi", 19),
+            d.text((SAFE_L + 16, yy + 12), "15.000× lebih rendah dari tembaga", font=font("semi", 18),
                    fill=c((255, 206, 190), int(252 * da2)))
     return img
 
@@ -435,7 +487,7 @@ def scene_symptoms(ctx):
     header(img, d, ctx, "gejala", "EFEKNYA", sub="Muncul berurutan saat celah dibiarkan", size=84)
 
     # ---- live graph: temperature climbing then throttling
-    gx0, gy0, gx1, gy1 = SAFE_L, 322, W - SAFE_L, 560
+    gx0, gy0, gx1, gy1 = SAFE_L, 316, W - SAFE_L, 606
     ga = ease_out_cubic((t - s[0][0] + 0.2) / 0.6)
     if ga > 0:
         card, pad = glass((gx1 - gx0, gy1 - gy0), radius=20, fill=(13, 16, 24), alpha=238,
@@ -446,7 +498,6 @@ def scene_symptoms(ctx):
         for tv in (40, 70, 100):
             yy = gy1 - 18 - (tv - 30) / 80 * (gy1 - gy0 - 46)
             d.line([(gx0 + 14, yy), (gx1 - 14, yy)], fill=c((110, 120, 140), int(40 * ga)), width=1)
-            d.text((gx0 + 18, yy - 15), f"{tv}°", font=font("med", 11), fill=c((130, 140, 158), int(200 * ga)))
         # curve
         prog = ease_in_out((t - s[0][0]) / 3.6) if len(s) > 1 else 0
         if prog > 0:
@@ -473,6 +524,10 @@ def scene_symptoms(ctx):
             d.line([(gx0 + 14, yy), (gx1 - 14, yy)], fill=c(HOT, int(190 * ta)), width=1)
             d.rounded_rectangle([gx1 - 126, yy - 34, gx1 - 14, yy - 6], radius=7, fill=c((150, 30, 24), int(235 * ta)))
             d.text((gx1 - 20, yy - 31), "THROTTLE", font=font("bold", 13), fill=c((255, 220, 205), int(245 * ta)), anchor="ra")
+        for tv in (40, 70, 100):
+            yy = gy1 - 18 - (tv - 30) / 80 * (gy1 - gy0 - 46)
+            on = 160 if (tv == 100 and ta > 0.4) else 200
+            d.text((gx0 + 18, yy - 16), f"{tv}°", font=font("med", 11), fill=c((150, 160, 178), int(on * ga)))
 
     # ---- symptom cards (sentences 2..4)
     cards = [
@@ -480,27 +535,41 @@ def scene_symptoms(ctx):
         (s[3][0], "KIPAS MAX", "Putaran naik penuh, suara jadi berisik", CYAN, icon_fan),
         (s[4][0], "PERFORMA −", "Render dan compile jauh lebih lambat", YELLOW, icon_perf),
     ]
-    y = 584
+    # empty slots first, so the stage never looks unfinished
+    ph_a = ease_out_cubic((t - s[0][0] - 0.5) / 0.7)
+    if ph_a > 0:
+        yy = 632
+        for i in range(3):
+            filled = spring((t - cards[i][0]) / 0.6, 2.6, 6.5)
+            fade = ph_a * (1 - clamp(filled))
+            if fade > 0.02:
+                d.rounded_rectangle([SAFE_L, yy, W - SAFE_L, yy + 126], radius=18,
+                                    outline=c((120, 130, 152), int(70 * fade)), width=2)
+                d.text((SAFE_L + 20, yy + 16), f"0{i + 1}", font=font("bebas", 20),
+                       fill=c(INK_3, int(150 * fade)))
+            yy += 140
+
+    y = 632
     for i, (t0, head, desc, rgb, icon) in enumerate(cards):
         a = spring((t - t0) / 0.6, 2.6, 6.5)
         if a <= 0:
             continue
-        h = 112
+        h = 126
         x_off = (1 - clamp(a)) * 60
         card, pad = glass((W - 2 * SAFE_L, h), radius=18, fill=(17, 20, 30), alpha=int(235 * clamp(a)),
                           border=rgb, border_a=int(120 * clamp(a)), glow_rgb=rgb, glow_a=int(60 * clamp(a)))
         img.alpha_composite(card, (int(SAFE_L - pad + x_off), int(y - pad)))
         d = canvas(img)
-        d.ellipse([SAFE_L + 18 + x_off, y + 26, SAFE_L + 84 + x_off, y + 92], fill=c(rgb, int(26 * a)),
+        d.ellipse([SAFE_L + 18 + x_off, y + 29, SAFE_L + 84 + x_off, y + 95], fill=c(rgb, int(26 * a)),
                   outline=c(rgb, int(150 * a)), width=2)
-        icon(d, SAFE_L + 51 + x_off, y + 59, 30, rgb, clamp(a))
+        icon(d, SAFE_L + 51 + x_off, y + 62, 30, rgb, clamp(a))
         lay = text_layer(head, "bold", 23, INK, alpha=int(255 * clamp(a)))
-        img.alpha_composite(lay, (int(SAFE_L + 102 + x_off), int(y + 22)))
+        img.alpha_composite(lay, (int(SAFE_L + 102 + x_off), int(y + 25)))
         desc_l = text_layer(desc, "reg", 16, INK_2, max_w=W - SAFE_L - 122, alpha=int(235 * clamp(a)))
-        img.alpha_composite(desc_l, (int(SAFE_L + 102 + x_off), int(y + 58)))
+        img.alpha_composite(desc_l, (int(SAFE_L + 102 + x_off), int(y + 62)))
         d = canvas(img)
         d.line([(SAFE_L + 102 + x_off, y + h - 16), (SAFE_L + 142 + x_off, y + h - 16)], fill=c(rgb, int(120 * a)), width=2)
-        y += h + 10
+        y += h + 14
     return img
 
 
@@ -511,7 +580,7 @@ def scene_cause(ctx):
     s = ctx["s"]
     header(img, d, ctx, "penyebab", "PASTA TUA", sub="Bukan lupa pasang — tapi lapisan yang sudah rusak", size=84)
 
-    px0, py0, px1, py1 = SAFE_L - 4, 330, W - SAFE_L + 4, 720
+    px0, py0, px1, py1 = SAFE_L - 4, 330, W - SAFE_L + 4, 700
     a_in = ease_out_cubic((t - s[0][0] + 0.2) / 0.6)
     grow = ease_in_out((t - s[1][0]) / 5.2) if len(s) > 1 else 0
     gap = 8 + 34 * grow
@@ -575,7 +644,7 @@ def scene_cause(ctx):
     # ---- timeline: 3-5 years (sentence 1)
     ta = ease_out_cubic((t - s[1][0] - 0.4) / 0.6) if len(s) > 1 else 0
     if ta > 0:
-        yt = 776
+        yt = 748
         d.text((SAFE_L, yt - 30), "UMUR PASTA TERMAL", font=font("bold", 14), fill=c(INK_3, int(220 * ta)))
         d.rounded_rectangle([SAFE_L, yt, W - SAFE_L, yt + 6], radius=3, fill=c((46, 50, 62), int(220 * ta)))
         prog = ease_in_out((t - s[1][0] - 0.6) / 2.4)
@@ -585,16 +654,16 @@ def scene_cause(ctx):
             x = SAFE_L + i * (W - 2 * SAFE_L) / 5
             d.line([(x, yt - 4), (x, yt + 10)], fill=c(INK_3, int(180 * ta)), width=2)
             d.text((x, yt + 16), f"{i}", font=font("med", 12), fill=c(INK_3, int(180 * ta)), anchor="ma")
-        d.text((W - SAFE_L, yt + 16), "tahun", font=font("med", 12), fill=c(INK_3, int(180 * ta)), anchor="ra")
+        d.text((W - SAFE_L, yt - 30), "TAHUN", font=font("bold", 14), fill=c(INK_3, int(200 * ta)), anchor="ra")
         # milestones: both get a dot, stickers live on two rows so they never collide
-        for j, (yr, txt, rgb) in enumerate(((3, "mengeras", YELLOW), (5, "retak", HOT))):
+        for j, (yr, txt, rgb, side) in enumerate(((3, "3 tahun: mengeras", YELLOW, -1), (5, "5 tahun: retak", HOT, -1))):
             x = SAFE_L + (W - 2 * SAFE_L) * yr / 5
             aa = clamp(prog * 5 - yr + 0.4)
             if aa <= 0:
                 continue
             d.ellipse([x - 7, yt - 3, x + 7, yt + 11], fill=c(rgb, int(250 * aa)))
-            ly = yt + (36 if j == 0 else 74)
-            label_chip(img, d, (x, ly), txt, rgb, a=aa, size=14, anchor="mt")
+            label_chip(img, d, (x + side * 16, yt + 46), txt, rgb, a=aa, size=14,
+                       anchor="lt" if side > 0 else "rt")
             d = canvas(img)
 
     # ---- outcome (sentence 2)
@@ -620,8 +689,8 @@ def scene_proof(ctx):
     header(img, d, ctx, "data uji", "SELISIH 16°C", sub="CPU sama, cooler sama, beban penuh", size=84)
 
     base_y = 916
-    bx0, bw = 122, 178
-    positions = [bx0, 386]
+    bw = 170
+    positions = [190, 470]
 
     # axis
     ax_a = ease_out_cubic((t - s[0][0] + 0.1) / 0.6)
@@ -638,6 +707,14 @@ def scene_proof(ctx):
             d.line([(SAFE_L, yy), (W - SAFE_L, yy)], fill=c((110, 120, 140), int(46 * ax_a)), width=1)
             d.text((SAFE_L, yy - 16), f"{tv}°", font=font("med", 12), fill=c((118, 128, 146), int(190 * ax_a)))
         d.line([(SAFE_L, base_y), (W - SAFE_L, base_y)], fill=c((150, 160, 178), int(140 * ax_a)), width=2)
+
+    if ax_a > 0:
+        ly = base_y - (100 - 30) / 80 * 470
+        for x in range(int(SAFE_L), int(W - SAFE_L), 18):
+            d.line([(x, ly), (min(x + 10, W - SAFE_L), ly)], fill=c(HOT, int(120 * ax_a)), width=2)
+        d.rectangle([W - SAFE_L - 84, ly - 20, W - SAFE_L, ly - 5], fill=c((13, 15, 23), int(240 * ax_a)))
+        d.text((W - SAFE_L, ly - 19), "BATAS 100°C", font=font("bold", 11),
+               fill=c((255, 150, 130), int(210 * ax_a)), anchor="ra")
 
     bars = [(0, 77.5, "PAKAI PASTA", GOOD, s[1][0], True), (1, 93.6, "TANPA PASTA", HOT, s[2][0], False)]
     for idx, val, label, rgb, t0, good in bars:
@@ -668,7 +745,7 @@ def scene_proof(ctx):
     if da > 0:
         y1 = base_y - (77.5 - 30) / 80 * 470
         y2 = base_y - (93.6 - 30) / 80 * 470
-        xb = 366
+        xb = 415
         d.line([(xb, y1), (xb + 12, y1), (xb + 12, y2), (xb, y2)], fill=c(YELLOW, int(230 * da)), width=2)
         mid = (y1 + y2) / 2
         lay = text_layer("+16°C", "bebas", 40, YELLOW, alpha=int(255 * da))
@@ -702,7 +779,19 @@ def scene_fix(ctx):
         ("04", "Cek suhu", "idle & beban", icon_temp, s[4][0]),
     ]
     cw = (W - 2 * SAFE_L - 14) / 2
-    chh = 108
+    chh = 104
+    gh = ease_out_cubic((t - s[0][0] - 0.35) / 0.7)
+    if gh > 0:
+        for i in range(4):
+            filled = spring((t - steps[i][4]) / 0.55, 2.8, 7.0)
+            fade = gh * (1 - clamp(filled))
+            if fade <= 0.02:
+                continue
+            gx = SAFE_L + (i % 2) * (cw + 14)
+            gy = 292 + (i // 2) * (chh + 12)
+            d.rounded_rectangle([gx, gy, gx + cw, gy + chh], radius=16,
+                                outline=c((120, 180, 160), int(60 * fade)), width=2)
+            d.text((gx + 14, gy + 12), f"0{i + 1}", font=font("bebas", 22), fill=c(INK_3, int(120 * fade)))
     for i, (num, head, note, icon, t0) in enumerate(steps):
         a = spring((t - t0) / 0.55, 2.8, 7.0)
         if a <= 0:
@@ -710,7 +799,7 @@ def scene_fix(ctx):
         col = i % 2
         row = i // 2
         x = SAFE_L + col * (cw + 14)
-        y = 300 + row * (chh + 14)
+        y = 292 + row * (chh + 12)
         done = t > t0 + 1.4
         card, pad = glass((int(cw), chh), radius=16, fill=(15, 24, 22), alpha=int(232 * clamp(a)),
                           border=MINT, border_a=int(80 * clamp(a)))
@@ -730,22 +819,35 @@ def scene_fix(ctx):
             check_mark(d, (x + cw - 51, y + 75), 13, (10, 30, 20), int(255 * a), w=3)
 
     # ---- demo stage: dot spreads, cooler seats, temperature collapses
-    dy = 860
+    dy = 820
     dot_a = ease_out_cubic((t - s[2][0] + 0.1) / 0.6)
     press = ease_in_out((t - s[3][0]) / 1.2) if len(s) > 3 else 0
-    cool_y = lerp(676, 838, press)
+    cool_y = lerp(586, 668, press)
     temp = lerp(0.95, 0.14, ease_out_cubic((t - s[3][0] - 0.3) / 1.6))
-    cpu = cpu_layer(size=196, temp=temp, label="CPU")
+    cpu = cpu_layer(size=186, temp=temp, label="CPU", alpha=214)
     paste_c(img, cpu, (CX, dy + 46))
+
     d = canvas(img)
     if dot_a > 0:
         spread = clamp((t - s[3][0] - 0.2) / 1.1) if len(s) > 3 else 0
         if spread < 0.25:
-            paste_c(img, paste_dot(48 + 8 * dot_a), (CX, dy - 6 + 18 * (1 - dot_a)), a=dot_a)
+            paste_c(img, paste_dot(int(46 + 9 * dot_a)), (CX, dy - 6 + 18 * (1 - dot_a)), a=dot_a)
         else:
-            paste_c(img, paste_smear(176, 42, seed=6), (CX, dy + 4 - 4 * spread), a=dot_a)
+            paste_c(img, paste_smear(156, 40, seed=6), (CX, dy + 2 - 4 * spread), a=dot_a)
         d = canvas(img)
-    cool = cooler_layer(width=206, height=188, fan_angle=(t * (110 + 240 * (1 - press))) % 360,
+    # connector from the step cards down to the stage
+    ca = ease_out_cubic((t - s[3][0] - 0.1) / 0.6) if len(s) > 3 else 0
+    if ca > 0:
+        y_from, y_to = 530, 540
+        for yy in range(y_from, int(y_to), 14):
+            d.line([(CX, yy), (CX, min(yy + 7, y_to))], fill=c(MINT, int(110 * ca)), width=2)
+        d.polygon([(CX - 7, y_to - 4), (CX + 7, y_to - 4), (CX, y_to + 7)], fill=c(MINT, int(190 * ca)))
+        lbl = "SEAT COOLER  ·  TEKANAN RATA"
+        lay = text_layer(lbl, "bold", 12, (140, 220, 190), alpha=int(210 * ca))
+        img.alpha_composite(lay, (int(CX - lay.width / 2), 556))
+        d = canvas(img)
+
+    cool = cooler_layer(width=196, height=174, fan_angle=(t * (110 + 240 * (1 - press))) % 360,
                         hot=lerp(0.7, 0.10, press), fan_pct=0.45 + 0.55 * (1 - press))
     paste_c(img, cool, (CX, cool_y))
     d = canvas(img)
@@ -753,25 +855,23 @@ def scene_fix(ctx):
     # temperature readout strip
     ra = ease_out_cubic((t - s[3][0] - 0.5) / 0.5) if len(s) > 3 else 0
     if ra > 0:
-        y0 = 950
+        y0 = 1000
         rgb = temp_color(temp)
-        card, pad = glass((W - 2 * SAFE_L, 76), radius=16, fill=(13, 16, 24), alpha=int(238 * ra),
+        card, pad = glass((W - 2 * SAFE_L, 74), radius=16, fill=(13, 16, 24), alpha=int(250 * ra),
                           border=rgb, border_a=int(170 * ra), glow_rgb=rgb, glow_a=int(70 * ra))
         img.alpha_composite(card, (int(SAFE_L - pad), int(y0 - pad)))
         d = canvas(img)
         val = int(lerp(38, 98, temp))
-        d.text((SAFE_L + 18, y0 + 8), f"{val}°C", font=font("bebas", 46), fill=c(rgb, int(252 * ra)))
-        d.text((SAFE_L + 18, y0 + 56), "SUHU PAKET", font=font("bold", 11), fill=c(INK_3, int(220 * ra)))
-        # mini sparkline
-        bx0, bx1 = SAFE_L + 150, W - SAFE_L - 20
-        pts = []
-        for i in range(40):
-            f = i / 39
-            tt = c_lerp(0.98, temp, clamp(ra * 1.0)) if False else (0.98 - (0.98 - temp) * ease_out_cubic(f))
-            yv = y0 + 20 + (y0 + 56 - (y0 + 20)) * tt
-            pts.append((bx0 + f * (bx1 - bx0), yv))
-        d.line(pts, fill=c(rgb, int(230 * ra)), width=3, joint="curve")
-        d.text((bx1, y0 + 12), "stabil", font=font("semi", 12), fill=c(INK_2, int(220 * ra)), anchor="ra")
+        d.text((SAFE_L + 18, y0 + 10), f"{val}°C", font=font("bebas", 42), fill=c(rgb, int(252 * ra)))
+        d.text((SAFE_L + 104, y0 + 16), "SUHU PAKET", font=font("bold", 11), fill=c(INK_3, int(220 * ra)))
+        d.text((SAFE_L + 104, y0 + 38), "beban penuh, 10 menit", font=font("reg", 13), fill=c(INK_2, int(235 * ra)))
+        verdict = "PANAS" if temp > 0.6 else "STABIL"
+        vc = HOT if temp > 0.6 else MINT
+        fv = font("bold", 13)
+        vw = text_w(verdict, fv) + 30
+        d.rounded_rectangle([W - SAFE_L - 18 - vw, y0 + 22, W - SAFE_L - 18, y0 + 52], radius=15,
+                            fill=c(vc, int(36 * ra)), outline=c(vc, int(200 * ra)), width=2)
+        d.text((W - SAFE_L - 18 - vw / 2, y0 + 30), verdict, font=fv, fill=c(vc, int(250 * ra)), anchor="ma")
     return img
 
 
@@ -801,23 +901,23 @@ def scene_outro(ctx):
     # main statement
     l1a = ease_out_cubic((t - s[0][0]) / 0.6)
     lay = text_layer("SATU TETES", "bebas", 116, INK, spacing=0.94, shadow=6)
-    paste(img, lay, (CX - lay.width / 2, 352 - 20 * (1 - l1a)), l1a)
+    paste(img, lay, (CX - lay.width / 2, 322 - 20 * (1 - l1a)), l1a)
     l2a = ease_out_cubic((t - s[0][0] - 0.25) / 0.6)
     lay2 = text_layer("BEDA 16°C", "bebas", 124, YELLOW, spacing=0.94, shadow=6)
-    paste(img, lay2, (CX - lay2.width / 2, 470 - 20 * (1 - l2a)), l2a)
+    paste(img, lay2, (CX - lay2.width / 2, 438 - 20 * (1 - l2a)), l2a)
     d = canvas(img)
 
     # summary line
-    la = ease_out_cubic((t - s[1][0]) / 0.6)
+    la = ease_out_cubic((t - s[0][0] - 0.9) / 0.6)
     if la > 0:
         lay = text_layer("Pasta termal bukan pendingin.\nDia yang membuat pendingin bisa bekerja.",
                          "med", 23, INK_2, max_w=560, spacing=1.4, alpha=int(250 * la))
-        paste(img, lay, (CX - lay.width / 2, 622 + (1 - la) * 12), la)
+        paste(img, lay, (CX - lay.width / 2, 590 + (1 - la) * 12), la)
         d = canvas(img)
 
     # CPU silhouette
-    cpu = cpu_layer(size=248, temp=0.1, label="CPU", alpha=54)
-    paste_c(img, cpu, (CX, 806))
+    cpu = cpu_layer(size=158, temp=0.1, label="CPU", alpha=46)
+    paste_c(img, cpu, (CX, 730))
 
     # subscribe CTA
     sa = ease_out_back((t - s[2][0] - 0.2) / 0.6)
@@ -826,21 +926,21 @@ def scene_outro(ctx):
         f = font("bold", 24)
         tw = text_w("SUBSCRIBE", f)
         w = int(tw) + 62
-        d.rounded_rectangle([CX - w / 2, 892, CX + w / 2, 950], radius=29,
+        d.rounded_rectangle([CX - w / 2, 812, CX + w / 2, 870], radius=29,
                             fill=c((228, 32, 38), int(246 * sa)), outline=c((255, 255, 255), int(70 * sa * p)), width=3)
-        d.text((CX, 905), "SUBSCRIBE", font=f, fill=c((255, 255, 255), int(255 * sa)), anchor="ma")
-        d.text((CX, 962), "JavaScript-28", font=font("semi", 21), fill=c(YELLOW, int(240 * sa)), anchor="ma")
+        d.text((CX, 825), "SUBSCRIBE", font=f, fill=c((255, 255, 255), int(255 * sa)), anchor="ma")
+        d.text((CX, 882), "JavaScript-28", font=font("semi", 21), fill=c(YELLOW, int(240 * sa)), anchor="ma")
 
     # next video teaser
     na = ease_out_cubic((t - s[3][0] - 0.1) / 0.6)
     if na > 0:
-        card, pad = glass((W - 2 * SAFE_L, 76), radius=16, fill=(16, 19, 28), alpha=int(232 * na),
-                          border=(84, 94, 116), border_a=int(160 * na))
-        img.alpha_composite(card, (int(SAFE_L - pad), int(1000 - pad)))
+        card, pad = glass((W - 2 * SAFE_L, 70), radius=16, fill=(16, 19, 28), alpha=int(240 * na),
+                          border=(84, 94, 116), border_a=int(170 * na))
+        img.alpha_composite(card, (int(SAFE_L - pad), int(985 - pad)))
         d = canvas(img)
-        d.text((SAFE_L + 18, 1012), "VIDEO BERIKUTNYA", font=font("bold", 11), fill=c(INK_3, int(220 * na)))
-        d.text((SAFE_L + 18, 1030), "Cara cek suhu CPU tanpa aplikasi berat",
-               font=font("semi", 17), fill=c(INK, int(240 * na)))
+        d.text((SAFE_L + 18, 996), "VIDEO BERIKUTNYA", font=font("bold", 11), fill=c(INK_3, int(230 * na)))
+        d.text((SAFE_L + 18, 1014), "Cara cek suhu CPU tanpa aplikasi berat",
+               font=font("semi", 17), fill=c(INK, int(245 * na)))
     return img
 
 

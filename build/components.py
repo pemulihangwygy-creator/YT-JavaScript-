@@ -89,10 +89,20 @@ def cpu_layer(size=300, temp=0.15, label="CPU", t=0.0, alpha=255, show_pins=True
     d.polygon([(o + size * 0.06, o + size * 0.94), (o + size * 0.16, o + size * 0.94),
                (o + size * 0.06, o + size * 0.84)], fill=(226, 188, 92, 220))
     f1 = font("bebas", int(size * 0.17))
-    draw_shadow_text(d, (o + size * 0.5, o + size * 0.40), f"{int(lerp(34, 102, temp))}°", f1,
-                     c(mix((240, 244, 252), ht, 0.65), 240))
+    # engraved readout plate keeps the number readable on brushed metal
+    pw, ph = size * 0.44, size * 0.215
+    plate = Image.new("RGBA", (int(pw), int(ph)), (0, 0, 0, 0))
+    pd = canvas(plate)
+    pd.rounded_rectangle([0, 0, int(pw) - 1, int(ph) - 1], radius=int(ph * 0.28),
+                         fill=c((18, 22, 30), 120 + int(70 * temp)))
+    img.alpha_composite(plate, (int(o + size * 0.5 - pw / 2), int(o + size * 0.285)))
+    d = canvas(img)
+    tcol = mix((246, 250, 255), ht, 0.72)
+    draw_shadow_text(d, (o + size * 0.5, o + size * 0.385), f"{int(lerp(34, 102, temp))}°", f1,
+                     c(tcol, 255), shadow=(8, 10, 14, 150))
     f2 = font("semi", int(size * 0.072))
-    draw_shadow_text(d, (o + size * 0.5, o + size * 0.60), label, f2, (44, 50, 62, 235))
+    draw_shadow_text(d, (o + size * 0.5, o + size * 0.625), label, f2, (34, 40, 50, 252),
+                     shadow=(255, 255, 255, 46))
     f3 = font("med", int(size * 0.045))
     d.text((o + size * 0.5, o + size * 0.71), "LGA1700 · 8C/16T", font=f3, fill=(58, 64, 76, 190), anchor="mm")
     if show_die:
@@ -296,21 +306,39 @@ def paste_disc(width=260, height=54, rgb=(226, 232, 244)):
 
 
 def paste_smear(width=250, height=70, seed=4, rgb=(222, 228, 240), p=1.0):
-    """Ragged, spreading film (for the dried-out and re-application shots)."""
+    """Ragged, spreading film: a solid body with a wobbly outline (not a zig-zag)."""
     rng = np.random.default_rng(seed)
-    img = Image.new("RGBA", (width + 20, height + 20), (0, 0, 0, 0))
+    pad = 14
+    img = Image.new("RGBA", (int(width + 2 * pad), int(height + 2 * pad)), (0, 0, 0, 0))
     d = canvas(img)
+    cx, cy = pad + width / 2, pad + height / 2
+    rx, ry = width / 2, height / 2 * max(0.25, p)
+    n = 72
+    ph1, ph2, ph3 = rng.uniform(0, 6.28, 3)
     pts = []
-    n = 26
     for i in range(n):
-        f = i / (n - 1)
-        x = 10 + f * width
-        y = 10 + height / 2 + math.sin(f * 9) * height * 0.16 + rng.uniform(-4, 4)
-        pts.append((x, y))
-    top = [(x, y - height * (0.28 + 0.12 * rng.random()) * p) for x, y in pts]
-    bot = [(x, y + height * (0.28 + 0.12 * rng.random()) * p) for x, y in reversed(pts)]
-    d.polygon(top + bot, fill=c(rgb, 235))
-    d.line(top, fill=(255, 255, 255, 90), width=2)
+        a = 2 * math.pi * i / n
+        wob = 1.0 + 0.055 * math.sin(a * 5 + ph1) + 0.032 * math.sin(a * 9 + ph2) + 0.018 * math.sin(a * 17 + ph3)
+        pts.append((cx + math.cos(a) * rx * wob, cy + math.sin(a) * ry * wob))
+    d.polygon(pts, fill=c(rgb, 236))
+    # soft highlight sweep along the top edge
+    hi = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    hd = canvas(hi)
+    hd.polygon([(cx - rx * 0.82, cy - ry * 0.42), (cx + rx * 0.78, cy - ry * 0.5),
+                (cx + rx * 0.66, cy - ry * 0.06), (cx - rx * 0.7, cy + ry * 0.02)],
+               fill=(255, 255, 255, 64))
+    img.alpha_composite(hi.filter(ImageFilter.GaussianBlur(3)))
+    # fine speckle so it reads as a paste, not a sticker
+    sp = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    sd = canvas(sp)
+    for _ in range(int(width * height / 90)):
+        a = rng.uniform(0, 2 * math.pi)
+        rr = math.sqrt(rng.random())
+        x = cx + math.cos(a) * rx * 0.92 * rr
+        y = cy + math.sin(a) * ry * 0.9 * rr
+        r = rng.uniform(0.8, 2.0)
+        sd.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(rng.uniform(30, 90))))
+    img.alpha_composite(sp)
     return img
 
 

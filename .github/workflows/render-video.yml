@@ -1,0 +1,33 @@
+name: render-video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "build/**"
+      - "vo/**"
+      - "meta/**"
+      - ".github/workflows/render-video.yml"
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pillow imageio-ffmpeg
+      - name: Align voice-over to captions
+        run: python build/align.py
+      - name: Render video
+        run: python build/render.py --workers 2
+      - name: Render thumbnail
+        run: python build/thumbnail.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: javascript28-video
+          path: |
+            output/*.mp4
+            output/*.png
+          if-no-files-found: error
