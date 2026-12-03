@@ -50,7 +50,7 @@ def bevel(img, rgb_hi=(255, 255, 255, 70), rgb_lo=(0, 0, 0, 120), w=2):
 
 # ------------------------------------------------------------------ CPU package
 def cpu_layer(size=300, temp=0.15, label="CPU", t=0.0, alpha=255, show_pins=True,
-              show_die=False, tint_alpha=1.0):
+              show_die=False, tint_alpha=1.0, show_readout=True):
     pad = int(size * 0.22)
     S = size + pad * 2
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
@@ -90,16 +90,17 @@ def cpu_layer(size=300, temp=0.15, label="CPU", t=0.0, alpha=255, show_pins=True
                (o + size * 0.06, o + size * 0.84)], fill=(226, 188, 92, 220))
     f1 = font("bebas", int(size * 0.17))
     # engraved readout plate keeps the number readable on brushed metal
-    pw, ph = size * 0.44, size * 0.215
-    plate = Image.new("RGBA", (int(pw), int(ph)), (0, 0, 0, 0))
-    pd = canvas(plate)
-    pd.rounded_rectangle([0, 0, int(pw) - 1, int(ph) - 1], radius=int(ph * 0.28),
-                         fill=c((18, 22, 30), 120 + int(70 * temp)))
-    img.alpha_composite(plate, (int(o + size * 0.5 - pw / 2), int(o + size * 0.285)))
-    d = canvas(img)
-    tcol = mix((246, 250, 255), ht, 0.72)
-    draw_shadow_text(d, (o + size * 0.5, o + size * 0.385), f"{int(lerp(34, 102, temp))}°", f1,
-                     c(tcol, 255), shadow=(8, 10, 14, 150))
+    if show_readout:
+        pw, ph = size * 0.44, size * 0.215
+        plate = Image.new("RGBA", (int(pw), int(ph)), (0, 0, 0, 0))
+        pd = canvas(plate)
+        pd.rounded_rectangle([0, 0, int(pw) - 1, int(ph) - 1], radius=int(ph * 0.28),
+                             fill=c((18, 22, 30), 120 + int(70 * temp)))
+        img.alpha_composite(plate, (int(o + size * 0.5 - pw / 2), int(o + size * 0.285)))
+        d = canvas(img)
+        tcol = mix((246, 250, 255), ht, 0.72)
+        draw_shadow_text(d, (o + size * 0.5, o + size * 0.385), f"{int(lerp(34, 102, temp))}°", f1,
+                         c(tcol, 255), shadow=(8, 10, 14, 150))
     f2 = font("semi", int(size * 0.072))
     draw_shadow_text(d, (o + size * 0.5, o + size * 0.625), label, f2, (34, 40, 50, 252),
                      shadow=(255, 255, 255, 46))

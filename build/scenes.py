@@ -712,9 +712,9 @@ def scene_proof(ctx):
         ly = base_y - (100 - 30) / 80 * 470
         for x in range(int(SAFE_L), int(W - SAFE_L), 18):
             d.line([(x, ly), (min(x + 10, W - SAFE_L), ly)], fill=c(HOT, int(120 * ax_a)), width=2)
-        d.rectangle([W - SAFE_L - 84, ly - 20, W - SAFE_L, ly - 5], fill=c((13, 15, 23), int(240 * ax_a)))
-        d.text((W - SAFE_L, ly - 19), "BATAS 100°C", font=font("bold", 11),
-               fill=c((255, 150, 130), int(210 * ax_a)), anchor="ra")
+        d.rectangle([W - SAFE_L - 92, ly - 25, W - SAFE_L, ly - 7], fill=c((13, 15, 23), int(248 * ax_a)))
+        d.text((W - SAFE_L - 2, ly - 22), "BATAS 100°C", font=font("bold", 11),
+               fill=c((255, 158, 138), int(228 * ax_a)), anchor="ra")
 
     bars = [(0, 77.5, "PAKAI PASTA", GOOD, s[1][0], True), (1, 93.6, "TANPA PASTA", HOT, s[2][0], False)]
     for idx, val, label, rgb, t0, good in bars:
@@ -755,13 +755,6 @@ def scene_proof(ctx):
         img.alpha_composite(lay, (int(xb - lay.width / 2), int(mid - lay.height / 2)))
         d = canvas(img)
 
-    # insight strip
-    ia = ease_out_cubic((t - s[3][0] - 0.6) / 0.5) if len(s) > 3 else 0
-    if ia > 0:
-        d.rounded_rectangle([SAFE_L, 962, W - SAFE_L, 1012], radius=14, fill=c((16, 19, 28), int(238 * ia)),
-                            outline=c((84, 94, 116), int(180 * ia)), width=2)
-        d.text((SAFE_L + 18, 976), "Selisih 16°C hanya dari satu lapisan tipis",
-               font=font("semi", 19), fill=c(INK, int(245 * ia)))
     return img
 
 
@@ -824,16 +817,16 @@ def scene_fix(ctx):
     press = ease_in_out((t - s[3][0]) / 1.2) if len(s) > 3 else 0
     cool_y = lerp(586, 668, press)
     temp = lerp(0.95, 0.14, ease_out_cubic((t - s[3][0] - 0.3) / 1.6))
-    cpu = cpu_layer(size=186, temp=temp, label="CPU", alpha=214)
+    cpu = cpu_layer(size=186, temp=temp, label="CPU", alpha=214, show_readout=False)
     paste_c(img, cpu, (CX, dy + 46))
 
     d = canvas(img)
     if dot_a > 0:
         spread = clamp((t - s[3][0] - 0.2) / 1.1) if len(s) > 3 else 0
         if spread < 0.25:
-            paste_c(img, paste_dot(int(46 + 9 * dot_a)), (CX, dy - 6 + 18 * (1 - dot_a)), a=dot_a)
+            paste_c(img, paste_dot(int(46 + 9 * dot_a)), (CX, dy + 14 - 26 * (1 - dot_a)), a=0.94 * dot_a)
         else:
-            paste_c(img, paste_smear(156, 40, seed=6), (CX, dy + 2 - 4 * spread), a=dot_a)
+            paste_c(img, paste_smear(158, 40, seed=6), (CX, dy + 10 - 6 * spread), a=0.94 * dot_a)
         d = canvas(img)
     # connector from the step cards down to the stage
     ca = ease_out_cubic((t - s[3][0] - 0.1) / 0.6) if len(s) > 3 else 0
@@ -915,9 +908,6 @@ def scene_outro(ctx):
         paste(img, lay, (CX - lay.width / 2, 590 + (1 - la) * 12), la)
         d = canvas(img)
 
-    # CPU silhouette
-    cpu = cpu_layer(size=158, temp=0.1, label="CPU", alpha=46)
-    paste_c(img, cpu, (CX, 730))
 
     # subscribe CTA
     sa = ease_out_back((t - s[2][0] - 0.2) / 0.6)
@@ -926,20 +916,20 @@ def scene_outro(ctx):
         f = font("bold", 24)
         tw = text_w("SUBSCRIBE", f)
         w = int(tw) + 62
-        d.rounded_rectangle([CX - w / 2, 812, CX + w / 2, 870], radius=29,
+        d.rounded_rectangle([CX - w / 2, 728, CX + w / 2, 786], radius=29,
                             fill=c((228, 32, 38), int(246 * sa)), outline=c((255, 255, 255), int(70 * sa * p)), width=3)
-        d.text((CX, 825), "SUBSCRIBE", font=f, fill=c((255, 255, 255), int(255 * sa)), anchor="ma")
-        d.text((CX, 882), "JavaScript-28", font=font("semi", 21), fill=c(YELLOW, int(240 * sa)), anchor="ma")
+        d.text((CX, 741), "SUBSCRIBE", font=f, fill=c((255, 255, 255), int(255 * sa)), anchor="ma")
+        d.text((CX, 798), "JavaScript-28", font=font("semi", 21), fill=c(YELLOW, int(240 * sa)), anchor="ma")
 
     # next video teaser
     na = ease_out_cubic((t - s[3][0] - 0.1) / 0.6)
     if na > 0:
         card, pad = glass((W - 2 * SAFE_L, 70), radius=16, fill=(16, 19, 28), alpha=int(240 * na),
                           border=(84, 94, 116), border_a=int(170 * na))
-        img.alpha_composite(card, (int(SAFE_L - pad), int(985 - pad)))
+        img.alpha_composite(card, (int(SAFE_L - pad), int(918 - pad)))
         d = canvas(img)
-        d.text((SAFE_L + 18, 996), "VIDEO BERIKUTNYA", font=font("bold", 11), fill=c(INK_3, int(230 * na)))
-        d.text((SAFE_L + 18, 1014), "Cara cek suhu CPU tanpa aplikasi berat",
+        d.text((SAFE_L + 18, 929), "VIDEO BERIKUTNYA", font=font("bold", 11), fill=c(INK_3, int(230 * na)))
+        d.text((SAFE_L + 18, 947), "Cara cek suhu CPU tanpa aplikasi berat",
                font=font("semi", 17), fill=c(INK, int(245 * na)))
     return img
 
