@@ -1,0 +1,1840 @@
+{
+ "total": 150.15,
+ "chapters": [
+  {
+   "key": "hook",
+   "len": 12.32,
+   "audio": "vo/01_hook.mp3",
+   "words": [
+    {
+     "w": "Coba",
+     "t0": 0.1,
+     "t1": 0.39
+    },
+    {
+     "w": "bayangkan,",
+     "t0": 0.39,
+     "t1": 0.81
+    },
+    {
+     "w": "cooler",
+     "t0": 1.48,
+     "t1": 1.897
+    },
+    {
+     "w": "CPU",
+     "t0": 1.897,
+     "t1": 2.117
+    },
+    {
+     "w": "dipasang",
+     "t0": 2.117,
+     "t1": 2.723
+    },
+    {
+     "w": "tanpa",
+     "t0": 2.723,
+     "t1": 3.139
+    },
+    {
+     "w": "pasta",
+     "t0": 3.139,
+     "t1": 3.556
+    },
+    {
+     "w": "termal.",
+     "t0": 3.556,
+     "t1": 3.973
+    },
+    {
+     "w": "Heatsink",
+     "t0": 3.973,
+     "t1": 4.39
+    },
+    {
+     "w": "tetap",
+     "t0": 5.08,
+     "t1": 5.528
+    },
+    {
+     "w": "kencang,",
+     "t0": 5.528,
+     "t1": 5.976
+    },
+    {
+     "w": "dan",
+     "t0": 5.976,
+     "t1": 6.213
+    },
+    {
+     "w": "kipas",
+     "t0": 6.213,
+     "t1": 6.661
+    },
+    {
+     "w": "tetap",
+     "t0": 6.661,
+     "t1": 7.109
+    },
+    {
+     "w": "berputar.",
+     "t0": 7.109,
+     "t1": 7.76
+    },
+    {
+     "w": "Tapi",
+     "t0": 8.46,
+     "t1": 8.853
+    },
+    {
+     "w": "di",
+     "t0": 8.853,
+     "t1": 9.061
+    },
+    {
+     "w": "bawahnya,",
+     "t0": 9.061,
+     "t1": 9.632
+    },
+    {
+     "w": "CPU",
+     "t0": 9.632,
+     "t1": 9.839
+    },
+    {
+     "w": "bisa",
+     "t0": 9.839,
+     "t1": 10.232
+    },
+    {
+     "w": "mendidih",
+     "t0": 10.232,
+     "t1": 10.803
+    },
+    {
+     "w": "dalam",
+     "t0": 10.803,
+     "t1": 11.196
+    },
+    {
+     "w": "hitungan",
+     "t0": 11.196,
+     "t1": 11.767
+    },
+    {
+     "w": "detik.",
+     "t0": 11.767,
+     "t1": 12.16
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Coba bayangkan, cooler CPU dipasang tanpa pasta termal.",
+     "t0": 0.1,
+     "t1": 3.973
+    },
+    {
+     "text": "Heatsink tetap kencang, dan kipas tetap berputar.",
+     "t0": 3.973,
+     "t1": 7.76
+    },
+    {
+     "text": "Tapi di bawahnya, CPU bisa mendidih dalam hitungan detik.",
+     "t0": 8.46,
+     "t1": 12.16
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 12.16
+  },
+  {
+   "key": "anatomy",
+   "len": 14.1,
+   "audio": "vo/02_anatomy.mp3",
+   "words": [
+    {
+     "w": "Ada",
+     "t0": 0.1,
+     "t1": 0.548
+    },
+    {
+     "w": "tiga",
+     "t0": 0.548,
+     "t1": 0.995
+    },
+    {
+     "w": "lapisan",
+     "t0": 0.995,
+     "t1": 1.646
+    },
+    {
+     "w": "yang",
+     "t0": 1.646,
+     "t1": 1.882
+    },
+    {
+     "w": "memisahkan",
+     "t0": 1.882,
+     "t1": 2.729
+    },
+    {
+     "w": "chip",
+     "t0": 2.729,
+     "t1": 2.966
+    },
+    {
+     "w": "CPU",
+     "t0": 2.966,
+     "t1": 3.203
+    },
+    {
+     "w": "dari",
+     "t0": 3.203,
+     "t1": 3.65
+    },
+    {
+     "w": "pendinginnya.",
+     "t0": 3.65,
+     "t1": 4.497
+    },
+    {
+     "w": "Paling",
+     "t0": 4.497,
+     "t1": 4.945
+    },
+    {
+     "w": "bawah",
+     "t0": 4.945,
+     "t1": 5.393
+    },
+    {
+     "w": "CPU,",
+     "t0": 5.393,
+     "t1": 5.629
+    },
+    {
+     "w": "di",
+     "t0": 5.629,
+     "t1": 5.866
+    },
+    {
+     "w": "tengah",
+     "t0": 5.866,
+     "t1": 6.314
+    },
+    {
+     "w": "pasta",
+     "t0": 6.314,
+     "t1": 6.761
+    },
+    {
+     "w": "termal,",
+     "t0": 6.761,
+     "t1": 7.209
+    },
+    {
+     "w": "paling",
+     "t0": 7.209,
+     "t1": 7.657
+    },
+    {
+     "w": "atas",
+     "t0": 7.657,
+     "t1": 8.105
+    },
+    {
+     "w": "alas",
+     "t0": 8.105,
+     "t1": 8.552
+    },
+    {
+     "w": "heatsink.",
+     "t0": 8.552,
+     "t1": 9.0
+    },
+    {
+     "w": "Pasta",
+     "t0": 9.87,
+     "t1": 10.263
+    },
+    {
+     "w": "bukan",
+     "t0": 10.263,
+     "t1": 10.656
+    },
+    {
+     "w": "cairan",
+     "t0": 10.656,
+     "t1": 11.049
+    },
+    {
+     "w": "pendingin.",
+     "t0": 11.049,
+     "t1": 11.62
+    },
+    {
+     "w": "Tugasnya",
+     "t0": 11.62,
+     "t1": 12.19
+    },
+    {
+     "w": "cuma",
+     "t0": 12.19,
+     "t1": 12.583
+    },
+    {
+     "w": "satu,",
+     "t0": 12.583,
+     "t1": 12.976
+    },
+    {
+     "w": "mengisi",
+     "t0": 12.976,
+     "t1": 13.547
+    },
+    {
+     "w": "celah.",
+     "t0": 13.547,
+     "t1": 13.94
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Ada tiga lapisan yang memisahkan chip CPU dari pendinginnya.",
+     "t0": 0.1,
+     "t1": 4.497
+    },
+    {
+     "text": "Paling bawah CPU, di tengah pasta termal, paling atas alas heatsink.",
+     "t0": 4.497,
+     "t1": 9.0
+    },
+    {
+     "text": "Pasta bukan cairan pendingin. Tugasnya cuma satu, mengisi celah.",
+     "t0": 9.87,
+     "t1": 13.94
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 13.94
+  },
+  {
+   "key": "micro",
+   "len": 25.5,
+   "audio": "vo/03_micro.mp3",
+   "words": [
+    {
+     "w": "Sekarang",
+     "t0": 0.1,
+     "t1": 0.669
+    },
+    {
+     "w": "kita",
+     "t0": 0.669,
+     "t1": 1.062
+    },
+    {
+     "w": "perbesar",
+     "t0": 1.062,
+     "t1": 1.631
+    },
+    {
+     "w": "sampai",
+     "t0": 1.631,
+     "t1": 2.023
+    },
+    {
+     "w": "seribu",
+     "t0": 2.023,
+     "t1": 2.593
+    },
+    {
+     "w": "kali.",
+     "t0": 2.593,
+     "t1": 2.985
+    },
+    {
+     "w": "Permukaan",
+     "t0": 2.985,
+     "t1": 3.554
+    },
+    {
+     "w": "logam",
+     "t0": 3.554,
+     "t1": 3.947
+    },
+    {
+     "w": "tidak",
+     "t0": 3.947,
+     "t1": 4.339
+    },
+    {
+     "w": "pernah",
+     "t0": 4.339,
+     "t1": 4.731
+    },
+    {
+     "w": "rata",
+     "t0": 4.731,
+     "t1": 5.123
+    },
+    {
+     "w": "sempurna,",
+     "t0": 5.123,
+     "t1": 5.693
+    },
+    {
+     "w": "selalu",
+     "t0": 5.693,
+     "t1": 6.262
+    },
+    {
+     "w": "ada",
+     "t0": 6.262,
+     "t1": 6.654
+    },
+    {
+     "w": "lembah",
+     "t0": 6.654,
+     "t1": 7.046
+    },
+    {
+     "w": "dan",
+     "t0": 7.046,
+     "t1": 7.254
+    },
+    {
+     "w": "bukit",
+     "t0": 7.254,
+     "t1": 7.646
+    },
+    {
+     "w": "mikroskopis.",
+     "t0": 7.646,
+     "t1": 8.388
+    },
+    {
+     "w": "Kontak",
+     "t0": 8.388,
+     "t1": 8.78
+    },
+    {
+     "w": "logam",
+     "t0": 9.4,
+     "t1": 9.82
+    },
+    {
+     "w": "ke",
+     "t0": 9.82,
+     "t1": 10.043
+    },
+    {
+     "w": "logam",
+     "t0": 10.043,
+     "t1": 10.463
+    },
+    {
+     "w": "pun",
+     "t0": 10.463,
+     "t1": 10.685
+    },
+    {
+     "w": "cuma",
+     "t0": 10.685,
+     "t1": 11.106
+    },
+    {
+     "w": "sekitar",
+     "t0": 11.106,
+     "t1": 11.716
+    },
+    {
+     "w": "satu",
+     "t0": 11.716,
+     "t1": 12.136
+    },
+    {
+     "w": "persen.",
+     "t0": 12.136,
+     "t1": 12.557
+    },
+    {
+     "w": "Sisanya",
+     "t0": 12.557,
+     "t1": 13.167
+    },
+    {
+     "w": "sembilan",
+     "t0": 13.167,
+     "t1": 13.778
+    },
+    {
+     "w": "puluh",
+     "t0": 13.778,
+     "t1": 14.198
+    },
+    {
+     "w": "sembilan",
+     "t0": 14.198,
+     "t1": 14.809
+    },
+    {
+     "w": "persen",
+     "t0": 14.809,
+     "t1": 15.229
+    },
+    {
+     "w": "adalah",
+     "t0": 15.229,
+     "t1": 15.84
+    },
+    {
+     "w": "kantong",
+     "t0": 15.84,
+     "t1": 16.26
+    },
+    {
+     "w": "udara.",
+     "t0": 16.93,
+     "t1": 17.54
+    },
+    {
+     "w": "Udara",
+     "t0": 17.54,
+     "t1": 18.15
+    },
+    {
+     "w": "isolator",
+     "t0": 18.15,
+     "t1": 18.945
+    },
+    {
+     "w": "buruk,",
+     "t0": 18.945,
+     "t1": 19.365
+    },
+    {
+     "w": "sekitar",
+     "t0": 19.365,
+     "t1": 19.975
+    },
+    {
+     "w": "0,026",
+     "t0": 19.975,
+     "t1": 20.105
+    },
+    {
+     "w": "watt",
+     "t0": 20.086,
+     "t1": 20.308
+    },
+    {
+     "w": "per",
+     "t0": 20.308,
+     "t1": 20.53
+    },
+    {
+     "w": "meter",
+     "t0": 20.53,
+     "t1": 20.95
+    },
+    {
+     "w": "kelvin.",
+     "t0": 20.95,
+     "t1": 21.37
+    },
+    {
+     "w": "Itu",
+     "t0": 21.37,
+     "t1": 21.79
+    },
+    {
+     "w": "lima",
+     "t0": 21.79,
+     "t1": 22.21
+    },
+    {
+     "w": "belas",
+     "t0": 22.21,
+     "t1": 22.63
+    },
+    {
+     "w": "ribu",
+     "t0": 22.63,
+     "t1": 23.05
+    },
+    {
+     "w": "kali",
+     "t0": 23.05,
+     "t1": 23.47
+    },
+    {
+     "w": "lebih",
+     "t0": 23.47,
+     "t1": 23.89
+    },
+    {
+     "w": "rendah",
+     "t0": 23.89,
+     "t1": 24.31
+    },
+    {
+     "w": "dari",
+     "t0": 24.31,
+     "t1": 24.73
+    },
+    {
+     "w": "tembaga.",
+     "t0": 24.73,
+     "t1": 25.34
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Sekarang kita perbesar sampai seribu kali.",
+     "t0": 0.1,
+     "t1": 2.985
+    },
+    {
+     "text": "Permukaan logam tidak pernah rata sempurna, selalu ada lembah dan bukit mikroskopis.",
+     "t0": 2.985,
+     "t1": 8.388
+    },
+    {
+     "text": "Kontak logam ke logam pun cuma sekitar satu persen.",
+     "t0": 8.388,
+     "t1": 12.557
+    },
+    {
+     "text": "Sisanya sembilan puluh sembilan persen adalah kantong udara.",
+     "t0": 12.557,
+     "t1": 17.54
+    },
+    {
+     "text": "Udara isolator buruk, sekitar 0,026 watt per meter kelvin.",
+     "t0": 17.54,
+     "t1": 21.37
+    },
+    {
+     "text": "Itu lima belas ribu kali lebih rendah dari tembaga.",
+     "t0": 21.37,
+     "t1": 25.34
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 25.34
+  },
+  {
+   "key": "symptoms",
+   "len": 20.73,
+   "audio": "vo/04_symptoms.mp3",
+   "words": [
+    {
+     "w": "Kalau",
+     "t0": 0.1,
+     "t1": 0.543
+    },
+    {
+     "w": "celah",
+     "t0": 0.543,
+     "t1": 0.986
+    },
+    {
+     "w": "itu",
+     "t0": 0.986,
+     "t1": 1.429
+    },
+    {
+     "w": "dibiarkan,",
+     "t0": 1.429,
+     "t1": 2.072
+    },
+    {
+     "w": "gejalanya",
+     "t0": 2.072,
+     "t1": 2.91
+    },
+    {
+     "w": "muncul",
+     "t0": 2.91,
+     "t1": 3.352
+    },
+    {
+     "w": "berurutan.",
+     "t0": 3.352,
+     "t1": 4.19
+    },
+    {
+     "w": "Suhu",
+     "t0": 4.19,
+     "t1": 4.633
+    },
+    {
+     "w": "menembus",
+     "t0": 4.633,
+     "t1": 5.276
+    },
+    {
+     "w": "seratus",
+     "t0": 5.276,
+     "t1": 5.919
+    },
+    {
+     "w": "derajat,",
+     "t0": 5.919,
+     "t1": 6.562
+    },
+    {
+     "w": "lalu",
+     "t0": 6.562,
+     "t1": 7.005
+    },
+    {
+     "w": "CPU",
+     "t0": 7.005,
+     "t1": 7.239
+    },
+    {
+     "w": "menurunkan",
+     "t0": 7.239,
+     "t1": 8.077
+    },
+    {
+     "w": "kecepatan",
+     "t0": 8.077,
+     "t1": 8.915
+    },
+    {
+     "w": "sendiri.",
+     "t0": 8.915,
+     "t1": 9.558
+    },
+    {
+     "w": "Itulah",
+     "t0": 9.558,
+     "t1": 10.201
+    },
+    {
+     "w": "thermal",
+     "t0": 10.201,
+     "t1": 10.644
+    },
+    {
+     "w": "throttling.",
+     "t0": 10.644,
+     "t1": 11.087
+    },
+    {
+     "w": "Kipas",
+     "t0": 11.087,
+     "t1": 11.53
+    },
+    {
+     "w": "berputar",
+     "t0": 12.24,
+     "t1": 12.869
+    },
+    {
+     "w": "maksimal,",
+     "t0": 12.869,
+     "t1": 13.498
+    },
+    {
+     "w": "jadi",
+     "t0": 13.498,
+     "t1": 13.932
+    },
+    {
+     "w": "suaranya",
+     "t0": 13.932,
+     "t1": 14.561
+    },
+    {
+     "w": "berisik.",
+     "t0": 14.561,
+     "t1": 15.19
+    },
+    {
+     "w": "Performa",
+     "t0": 15.81,
+     "t1": 16.678
+    },
+    {
+     "w": "anjlok,",
+     "t0": 16.678,
+     "t1": 17.276
+    },
+    {
+     "w": "render",
+     "t0": 17.276,
+     "t1": 17.874
+    },
+    {
+     "w": "dan",
+     "t0": 17.874,
+     "t1": 18.19
+    },
+    {
+     "w": "compile",
+     "t0": 18.19,
+     "t1": 19.058
+    },
+    {
+     "w": "jauh",
+     "t0": 19.058,
+     "t1": 19.374
+    },
+    {
+     "w": "lebih",
+     "t0": 19.374,
+     "t1": 19.972
+    },
+    {
+     "w": "lambat.",
+     "t0": 19.972,
+     "t1": 20.57
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Kalau celah itu dibiarkan, gejalanya muncul berurutan.",
+     "t0": 0.1,
+     "t1": 4.19
+    },
+    {
+     "text": "Suhu menembus seratus derajat, lalu CPU menurunkan kecepatan sendiri.",
+     "t0": 4.19,
+     "t1": 9.558
+    },
+    {
+     "text": "Itulah thermal throttling.",
+     "t0": 9.558,
+     "t1": 11.087
+    },
+    {
+     "text": "Kipas berputar maksimal, jadi suaranya berisik.",
+     "t0": 11.087,
+     "t1": 15.19
+    },
+    {
+     "text": "Performa anjlok, render dan compile jauh lebih lambat.",
+     "t0": 15.81,
+     "t1": 20.57
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 20.57
+  },
+  {
+   "key": "cause",
+   "len": 16.28,
+   "audio": "vo/05_cause.mp3",
+   "words": [
+    {
+     "w": "Penyebab",
+     "t0": 0.1,
+     "t1": 0.749
+    },
+    {
+     "w": "paling",
+     "t0": 0.749,
+     "t1": 1.196
+    },
+    {
+     "w": "umum",
+     "t0": 1.196,
+     "t1": 1.643
+    },
+    {
+     "w": "bukan",
+     "t0": 1.643,
+     "t1": 2.09
+    },
+    {
+     "w": "lupa",
+     "t0": 2.09,
+     "t1": 2.537
+    },
+    {
+     "w": "memasang,",
+     "t0": 2.537,
+     "t1": 3.186
+    },
+    {
+     "w": "tapi",
+     "t0": 3.186,
+     "t1": 3.633
+    },
+    {
+     "w": "pasta",
+     "t0": 3.633,
+     "t1": 4.08
+    },
+    {
+     "w": "yang",
+     "t0": 4.08,
+     "t1": 4.317
+    },
+    {
+     "w": "sudah",
+     "t0": 4.317,
+     "t1": 4.764
+    },
+    {
+     "w": "tua.",
+     "t0": 4.764,
+     "t1": 5.0
+    },
+    {
+     "w": "Setelah",
+     "t0": 5.69,
+     "t1": 6.258
+    },
+    {
+     "w": "tiga",
+     "t0": 6.258,
+     "t1": 6.649
+    },
+    {
+     "w": "sampai",
+     "t0": 6.649,
+     "t1": 7.04
+    },
+    {
+     "w": "lima",
+     "t0": 7.04,
+     "t1": 7.43
+    },
+    {
+     "w": "tahun,",
+     "t0": 7.43,
+     "t1": 7.821
+    },
+    {
+     "w": "pasta",
+     "t0": 7.821,
+     "t1": 8.212
+    },
+    {
+     "w": "mengeras,",
+     "t0": 8.212,
+     "t1": 8.78
+    },
+    {
+     "w": "retak,",
+     "t0": 8.78,
+     "t1": 9.171
+    },
+    {
+     "w": "dan",
+     "t0": 9.171,
+     "t1": 9.378
+    },
+    {
+     "w": "kehilangan",
+     "t0": 9.378,
+     "t1": 10.117
+    },
+    {
+     "w": "daya",
+     "t0": 10.117,
+     "t1": 10.508
+    },
+    {
+     "w": "rekat.",
+     "t0": 10.508,
+     "t1": 10.899
+    },
+    {
+     "w": "Celah",
+     "t0": 10.899,
+     "t1": 11.29
+    },
+    {
+     "w": "udara",
+     "t0": 12.08,
+     "t1": 12.735
+    },
+    {
+     "w": "melebar,",
+     "t0": 12.735,
+     "t1": 13.389
+    },
+    {
+     "w": "dan",
+     "t0": 13.389,
+     "t1": 13.628
+    },
+    {
+     "w": "panas",
+     "t0": 13.628,
+     "t1": 14.078
+    },
+    {
+     "w": "makin",
+     "t0": 14.078,
+     "t1": 14.529
+    },
+    {
+     "w": "sulit",
+     "t0": 14.529,
+     "t1": 14.98
+    },
+    {
+     "w": "keluar",
+     "t0": 14.98,
+     "t1": 15.431
+    },
+    {
+     "w": "dari",
+     "t0": 15.431,
+     "t1": 15.882
+    },
+    {
+     "w": "CPU.",
+     "t0": 15.882,
+     "t1": 16.12
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Penyebab paling umum bukan lupa memasang, tapi pasta yang sudah tua.",
+     "t0": 0.1,
+     "t1": 5.0
+    },
+    {
+     "text": "Setelah tiga sampai lima tahun, pasta mengeras, retak, dan kehilangan daya rekat.",
+     "t0": 5.69,
+     "t1": 10.899
+    },
+    {
+     "text": "Celah udara melebar, dan panas makin sulit keluar dari CPU.",
+     "t0": 10.899,
+     "t1": 16.12
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 16.12
+  },
+  {
+   "key": "proof",
+   "len": 18.07,
+   "audio": "vo/06_proof.mp3",
+   "words": [
+    {
+     "w": "Ini",
+     "t0": 0.1,
+     "t1": 0.569
+    },
+    {
+     "w": "data",
+     "t0": 0.569,
+     "t1": 1.038
+    },
+    {
+     "w": "dari",
+     "t0": 1.038,
+     "t1": 1.507
+    },
+    {
+     "w": "pengujian",
+     "t0": 1.507,
+     "t1": 2.188
+    },
+    {
+     "w": "CPU",
+     "t0": 2.188,
+     "t1": 2.435
+    },
+    {
+     "w": "yang",
+     "t0": 2.435,
+     "t1": 2.683
+    },
+    {
+     "w": "sama,",
+     "t0": 2.683,
+     "t1": 3.152
+    },
+    {
+     "w": "dengan",
+     "t0": 3.152,
+     "t1": 3.621
+    },
+    {
+     "w": "cooler",
+     "t0": 3.621,
+     "t1": 4.09
+    },
+    {
+     "w": "yang",
+     "t0": 4.79,
+     "t1": 5.048
+    },
+    {
+     "w": "sama.",
+     "t0": 5.048,
+     "t1": 5.537
+    },
+    {
+     "w": "Dengan",
+     "t0": 5.537,
+     "t1": 6.026
+    },
+    {
+     "w": "pasta",
+     "t0": 6.026,
+     "t1": 6.515
+    },
+    {
+     "w": "termal,",
+     "t0": 6.515,
+     "t1": 7.004
+    },
+    {
+     "w": "suhu",
+     "t0": 7.004,
+     "t1": 7.493
+    },
+    {
+     "w": "beban",
+     "t0": 7.493,
+     "t1": 7.982
+    },
+    {
+     "w": "penuh",
+     "t0": 7.982,
+     "t1": 8.471
+    },
+    {
+     "w": "sekitar",
+     "t0": 8.471,
+     "t1": 9.181
+    },
+    {
+     "w": "77,5",
+     "t0": 9.181,
+     "t1": 9.311
+    },
+    {
+     "w": "derajat.",
+     "t0": 10.04,
+     "t1": 10.643
+    },
+    {
+     "w": "Tanpa",
+     "t0": 10.643,
+     "t1": 11.058
+    },
+    {
+     "w": "pasta,",
+     "t0": 11.058,
+     "t1": 11.473
+    },
+    {
+     "w": "suhunya",
+     "t0": 11.473,
+     "t1": 12.076
+    },
+    {
+     "w": "naik",
+     "t0": 12.076,
+     "t1": 12.295
+    },
+    {
+     "w": "ke",
+     "t0": 12.295,
+     "t1": 12.515
+    },
+    {
+     "w": "93,6",
+     "t0": 12.515,
+     "t1": 12.645
+    },
+    {
+     "w": "derajat.",
+     "t0": 12.624,
+     "t1": 13.227
+    },
+    {
+     "w": "Selisih",
+     "t0": 13.227,
+     "t1": 13.83
+    },
+    {
+     "w": "enam",
+     "t0": 14.54,
+     "t1": 14.9
+    },
+    {
+     "w": "belas",
+     "t0": 14.9,
+     "t1": 15.26
+    },
+    {
+     "w": "derajat",
+     "t0": 15.26,
+     "t1": 15.783
+    },
+    {
+     "w": "hanya",
+     "t0": 15.783,
+     "t1": 16.144
+    },
+    {
+     "w": "karena",
+     "t0": 16.144,
+     "t1": 16.667
+    },
+    {
+     "w": "satu",
+     "t0": 16.667,
+     "t1": 17.027
+    },
+    {
+     "w": "lapisan",
+     "t0": 17.027,
+     "t1": 17.55
+    },
+    {
+     "w": "tipis.",
+     "t0": 17.55,
+     "t1": 17.91
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Ini data dari pengujian CPU yang sama, dengan cooler yang sama.",
+     "t0": 0.1,
+     "t1": 5.537
+    },
+    {
+     "text": "Dengan pasta termal, suhu beban penuh sekitar 77,5 derajat.",
+     "t0": 5.537,
+     "t1": 10.643
+    },
+    {
+     "text": "Tanpa pasta, suhunya naik ke 93,6 derajat.",
+     "t0": 10.643,
+     "t1": 13.227
+    },
+    {
+     "text": "Selisih enam belas derajat hanya karena satu lapisan tipis.",
+     "t0": 13.227,
+     "t1": 17.91
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 17.91
+  },
+  {
+   "key": "fix",
+   "len": 19.32,
+   "audio": "vo/07_fix.mp3",
+   "words": [
+    {
+     "w": "Memperbaikinya",
+     "t0": 0.1,
+     "t1": 1.087
+    },
+    {
+     "w": "sederhana,",
+     "t0": 1.087,
+     "t1": 1.891
+    },
+    {
+     "w": "dan",
+     "t0": 1.891,
+     "t1": 2.116
+    },
+    {
+     "w": "bisa",
+     "t0": 2.116,
+     "t1": 2.54
+    },
+    {
+     "w": "dilakukan",
+     "t0": 2.54,
+     "t1": 3.344
+    },
+    {
+     "w": "sendiri.",
+     "t0": 3.344,
+     "t1": 3.961
+    },
+    {
+     "w": "Lepas",
+     "t0": 3.961,
+     "t1": 4.386
+    },
+    {
+     "w": "cooler,",
+     "t0": 4.386,
+     "t1": 4.811
+    },
+    {
+     "w": "lalu",
+     "t0": 4.811,
+     "t1": 5.236
+    },
+    {
+     "w": "bersihkan",
+     "t0": 5.236,
+     "t1": 5.853
+    },
+    {
+     "w": "pasta",
+     "t0": 5.853,
+     "t1": 6.278
+    },
+    {
+     "w": "lama",
+     "t0": 6.278,
+     "t1": 6.703
+    },
+    {
+     "w": "dengan",
+     "t0": 6.703,
+     "t1": 7.128
+    },
+    {
+     "w": "alkohol",
+     "t0": 7.128,
+     "t1": 7.744
+    },
+    {
+     "w": "90",
+     "t0": 7.744,
+     "t1": 7.874
+    },
+    {
+     "w": "persen.",
+     "t0": 7.857,
+     "t1": 8.282
+    },
+    {
+     "w": "Beri",
+     "t0": 8.282,
+     "t1": 8.707
+    },
+    {
+     "w": "pasta",
+     "t0": 8.707,
+     "t1": 9.131
+    },
+    {
+     "w": "sebesar",
+     "t0": 9.131,
+     "t1": 9.748
+    },
+    {
+     "w": "sebutir",
+     "t0": 9.748,
+     "t1": 10.365
+    },
+    {
+     "w": "jagung",
+     "t0": 10.365,
+     "t1": 10.79
+    },
+    {
+     "w": "di",
+     "t0": 10.79,
+     "t1": 11.015
+    },
+    {
+     "w": "tengah",
+     "t0": 11.015,
+     "t1": 11.44
+    },
+    {
+     "w": "CPU.",
+     "t0": 11.44,
+     "t1": 11.664
+    },
+    {
+     "w": "Pasang",
+     "t0": 11.664,
+     "t1": 12.089
+    },
+    {
+     "w": "cooler,",
+     "t0": 12.089,
+     "t1": 12.514
+    },
+    {
+     "w": "dan",
+     "t0": 12.514,
+     "t1": 12.738
+    },
+    {
+     "w": "kencangkan",
+     "t0": 12.738,
+     "t1": 13.355
+    },
+    {
+     "w": "sekrup",
+     "t0": 13.355,
+     "t1": 13.78
+    },
+    {
+     "w": "menyilang",
+     "t0": 13.78,
+     "t1": 14.397
+    },
+    {
+     "w": "supaya",
+     "t0": 14.397,
+     "t1": 15.014
+    },
+    {
+     "w": "tekanan",
+     "t0": 15.014,
+     "t1": 15.631
+    },
+    {
+     "w": "rata.",
+     "t0": 15.631,
+     "t1": 16.056
+    },
+    {
+     "w": "Terakhir,",
+     "t0": 16.056,
+     "t1": 16.673
+    },
+    {
+     "w": "cek",
+     "t0": 16.673,
+     "t1": 16.898
+    },
+    {
+     "w": "suhunya",
+     "t0": 16.898,
+     "t1": 17.515
+    },
+    {
+     "w": "di",
+     "t0": 17.515,
+     "t1": 17.739
+    },
+    {
+     "w": "aplikasi",
+     "t0": 17.739,
+     "t1": 18.543
+    },
+    {
+     "w": "pemantau.",
+     "t0": 18.543,
+     "t1": 19.16
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Memperbaikinya sederhana, dan bisa dilakukan sendiri.",
+     "t0": 0.1,
+     "t1": 3.961
+    },
+    {
+     "text": "Lepas cooler, lalu bersihkan pasta lama dengan alkohol 90 persen.",
+     "t0": 3.961,
+     "t1": 8.282
+    },
+    {
+     "text": "Beri pasta sebesar sebutir jagung di tengah CPU.",
+     "t0": 8.282,
+     "t1": 11.664
+    },
+    {
+     "text": "Pasang cooler, dan kencangkan sekrup menyilang supaya tekanan rata.",
+     "t0": 11.664,
+     "t1": 16.056
+    },
+    {
+     "text": "Terakhir, cek suhunya di aplikasi pemantau.",
+     "t0": 16.056,
+     "t1": 19.16
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 19.16
+  },
+  {
+   "key": "outro",
+   "len": 14.28,
+   "audio": "vo/08_outro.mp3",
+   "words": [
+    {
+     "w": "Satu",
+     "t0": 0.1,
+     "t1": 0.583
+    },
+    {
+     "w": "tetes",
+     "t0": 0.583,
+     "t1": 1.065
+    },
+    {
+     "w": "pasta",
+     "t0": 1.065,
+     "t1": 1.548
+    },
+    {
+     "w": "bisa",
+     "t0": 1.548,
+     "t1": 2.031
+    },
+    {
+     "w": "menyelamatkan",
+     "t0": 2.031,
+     "t1": 3.153
+    },
+    {
+     "w": "CPU",
+     "t0": 3.153,
+     "t1": 3.408
+    },
+    {
+     "w": "kamu.",
+     "t0": 3.408,
+     "t1": 3.89
+    },
+    {
+     "w": "Sebelum",
+     "t0": 3.89,
+     "t1": 4.591
+    },
+    {
+     "w": "bilang",
+     "t0": 4.591,
+     "t1": 5.074
+    },
+    {
+     "w": "komputer",
+     "t0": 5.074,
+     "t1": 5.775
+    },
+    {
+     "w": "lemot,",
+     "t0": 5.775,
+     "t1": 6.258
+    },
+    {
+     "w": "cek",
+     "t0": 6.258,
+     "t1": 6.513
+    },
+    {
+     "w": "dulu",
+     "t0": 6.513,
+     "t1": 6.996
+    },
+    {
+     "w": "pasta",
+     "t0": 6.996,
+     "t1": 7.479
+    },
+    {
+     "w": "termalnya.",
+     "t0": 7.479,
+     "t1": 8.18
+    },
+    {
+     "w": "Terima",
+     "t0": 8.18,
+     "t1": 8.881
+    },
+    {
+     "w": "kasih",
+     "t0": 8.881,
+     "t1": 9.363
+    },
+    {
+     "w": "sudah",
+     "t0": 9.363,
+     "t1": 9.846
+    },
+    {
+     "w": "menonton.",
+     "t0": 9.846,
+     "t1": 10.547
+    },
+    {
+     "w": "Sampai",
+     "t0": 10.547,
+     "t1": 11.03
+    },
+    {
+     "w": "jumpa",
+     "t0": 11.03,
+     "t1": 11.513
+    },
+    {
+     "w": "di",
+     "t0": 11.513,
+     "t1": 11.768
+    },
+    {
+     "w": "video",
+     "t0": 11.768,
+     "t1": 12.25
+    },
+    {
+     "w": "berikutnya",
+     "t0": 12.25,
+     "t1": 13.164
+    },
+    {
+     "w": "di",
+     "t0": 13.164,
+     "t1": 13.419
+    },
+    {
+     "w": "JavaScript-28.",
+     "t0": 13.419,
+     "t1": 14.12
+    }
+   ],
+   "sentences": [
+    {
+     "text": "Satu tetes pasta bisa menyelamatkan CPU kamu.",
+     "t0": 0.1,
+     "t1": 3.89
+    },
+    {
+     "text": "Sebelum bilang komputer lemot, cek dulu pasta termalnya.",
+     "t0": 3.89,
+     "t1": 8.18
+    },
+    {
+     "text": "Terima kasih sudah menonton.",
+     "t0": 8.18,
+     "t1": 10.547
+    },
+    {
+     "text": "Sampai jumpa di video berikutnya di JavaScript-28.",
+     "t0": 10.547,
+     "t1": 14.12
+    }
+   ],
+   "speech_start": 0.1,
+   "speech_end": 14.12
+  }
+ ],
+ "timeline": [
+  {
+   "key": "hook",
+   "start": 0.0,
+   "dur": 12.57,
+   "audio_off": 0.25
+  },
+  {
+   "key": "anatomy",
+   "start": 13.12,
+   "dur": 14.55,
+   "audio_off": 0.45
+  },
+  {
+   "key": "micro",
+   "start": 28.22,
+   "dur": 25.95,
+   "audio_off": 0.45
+  },
+  {
+   "key": "symptoms",
+   "start": 54.72,
+   "dur": 21.18,
+   "audio_off": 0.45
+  },
+  {
+   "key": "cause",
+   "start": 76.45,
+   "dur": 16.73,
+   "audio_off": 0.45
+  },
+  {
+   "key": "proof",
+   "start": 93.73,
+   "dur": 18.52,
+   "audio_off": 0.45
+  },
+  {
+   "key": "fix",
+   "start": 112.8,
+   "dur": 19.77,
+   "audio_off": 0.45
+  },
+  {
+   "key": "outro",
+   "start": 133.12,
+   "dur": 17.03,
+   "audio_off": 0.45
+  }
+ ],
+ "captions": [
+  {
+   "text": "Coba bayangkan, cooler CPU dipasang tanpa pasta termal.",
+   "t0": 0.35,
+   "t1": 4.223
+  },
+  {
+   "text": "Heatsink tetap kencang, dan kipas tetap berputar.",
+   "t0": 4.223,
+   "t1": 8.01
+  },
+  {
+   "text": "Tapi di bawahnya, CPU bisa mendidih dalam hitungan detik.",
+   "t0": 8.71,
+   "t1": 12.41
+  },
+  {
+   "text": "Ada tiga lapisan yang memisahkan chip CPU dari pendinginnya.",
+   "t0": 13.67,
+   "t1": 18.067
+  },
+  {
+   "text": "Paling bawah CPU, di tengah pasta termal, paling atas alas heatsink.",
+   "t0": 18.067,
+   "t1": 22.57
+  },
+  {
+   "text": "Pasta bukan cairan pendingin. Tugasnya cuma satu, mengisi celah.",
+   "t0": 23.44,
+   "t1": 27.51
+  },
+  {
+   "text": "Sekarang kita perbesar sampai seribu kali.",
+   "t0": 28.77,
+   "t1": 31.655
+  },
+  {
+   "text": "Permukaan logam tidak pernah rata sempurna, selalu ada lembah dan bukit mikroskopis.",
+   "t0": 31.655,
+   "t1": 37.058
+  },
+  {
+   "text": "Kontak logam ke logam pun cuma sekitar satu persen.",
+   "t0": 37.058,
+   "t1": 41.227
+  },
+  {
+   "text": "Sisanya sembilan puluh sembilan persen adalah kantong udara.",
+   "t0": 41.227,
+   "t1": 46.21
+  },
+  {
+   "text": "Udara isolator buruk, sekitar 0,026 watt per meter kelvin.",
+   "t0": 46.21,
+   "t1": 50.04
+  },
+  {
+   "text": "Itu lima belas ribu kali lebih rendah dari tembaga.",
+   "t0": 50.04,
+   "t1": 54.01
+  },
+  {
+   "text": "Kalau celah itu dibiarkan, gejalanya muncul berurutan.",
+   "t0": 55.27,
+   "t1": 59.36
+  },
+  {
+   "text": "Suhu menembus seratus derajat, lalu CPU menurunkan kecepatan sendiri.",
+   "t0": 59.36,
+   "t1": 64.728
+  },
+  {
+   "text": "Itulah thermal throttling.",
+   "t0": 64.728,
+   "t1": 66.257
+  },
+  {
+   "text": "Kipas berputar maksimal, jadi suaranya berisik.",
+   "t0": 66.257,
+   "t1": 70.36
+  },
+  {
+   "text": "Performa anjlok, render dan compile jauh lebih lambat.",
+   "t0": 70.98,
+   "t1": 75.74
+  },
+  {
+   "text": "Penyebab paling umum bukan lupa memasang, tapi pasta yang sudah tua.",
+   "t0": 77.0,
+   "t1": 81.9
+  },
+  {
+   "text": "Setelah tiga sampai lima tahun, pasta mengeras, retak, dan kehilangan daya rekat.",
+   "t0": 82.59,
+   "t1": 87.799
+  },
+  {
+   "text": "Celah udara melebar, dan panas makin sulit keluar dari CPU.",
+   "t0": 87.799,
+   "t1": 93.02
+  },
+  {
+   "text": "Ini data dari pengujian CPU yang sama, dengan cooler yang sama.",
+   "t0": 94.28,
+   "t1": 99.717
+  },
+  {
+   "text": "Dengan pasta termal, suhu beban penuh sekitar 77,5 derajat.",
+   "t0": 99.717,
+   "t1": 104.823
+  },
+  {
+   "text": "Tanpa pasta, suhunya naik ke 93,6 derajat.",
+   "t0": 104.823,
+   "t1": 107.407
+  },
+  {
+   "text": "Selisih enam belas derajat hanya karena satu lapisan tipis.",
+   "t0": 107.407,
+   "t1": 112.09
+  },
+  {
+   "text": "Memperbaikinya sederhana, dan bisa dilakukan sendiri.",
+   "t0": 113.35,
+   "t1": 117.211
+  },
+  {
+   "text": "Lepas cooler, lalu bersihkan pasta lama dengan alkohol 90 persen.",
+   "t0": 117.211,
+   "t1": 121.532
+  },
+  {
+   "text": "Beri pasta sebesar sebutir jagung di tengah CPU.",
+   "t0": 121.532,
+   "t1": 124.914
+  },
+  {
+   "text": "Pasang cooler, dan kencangkan sekrup menyilang supaya tekanan rata.",
+   "t0": 124.914,
+   "t1": 129.306
+  },
+  {
+   "text": "Terakhir, cek suhunya di aplikasi pemantau.",
+   "t0": 129.306,
+   "t1": 132.41
+  },
+  {
+   "text": "Satu tetes pasta bisa menyelamatkan CPU kamu.",
+   "t0": 133.67,
+   "t1": 137.46
+  },
+  {
+   "text": "Sebelum bilang komputer lemot, cek dulu pasta termalnya.",
+   "t0": 137.46,
+   "t1": 141.75
+  },
+  {
+   "text": "Terima kasih sudah menonton.",
+   "t0": 141.75,
+   "t1": 144.117
+  },
+  {
+   "text": "Sampai jumpa di video berikutnya di JavaScript-28.",
+   "t0": 144.117,
+   "t1": 147.69
+  }
+ ]
+}
